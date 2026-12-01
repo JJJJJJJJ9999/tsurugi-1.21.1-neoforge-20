@@ -1,0 +1,32 @@
+package net.tsurugi.net;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
+import net.tsurugi.TsurugiMod;
+
+public final class Network {
+    private static final String VERSION = "1";
+
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(TsurugiMod.MOD_ID, "main"),
+            () -> VERSION, VERSION::equals, VERSION::equals);
+
+    private Network() {}
+
+    public static void register() {
+        int id = 0;
+        CHANNEL.registerMessage(id++, Packets.Slash.class, Packets.Slash::encode, Packets.Slash::decode, Packets.Slash::handle);
+        CHANNEL.registerMessage(id++, Packets.Boost.class, Packets.Boost::encode, Packets.Boost::decode, Packets.Boost::handle);
+        CHANNEL.registerMessage(id++, Packets.Cannon.class, Packets.Cannon::encode, Packets.Cannon::decode, Packets.Cannon::handle);
+        CHANNEL.registerMessage(id++, Packets.Toggle.class, Packets.Toggle::encode, Packets.Toggle::decode, Packets.Toggle::handle);
+        CHANNEL.registerMessage(id++, Packets.OpenStorage.class, Packets.OpenStorage::encode, Packets.OpenStorage::decode, Packets.OpenStorage::handle);
+        CHANNEL.registerMessage(id++, Packets.LocateRequest.class, Packets.LocateRequest::encode, Packets.LocateRequest::decode, Packets.LocateRequest::handle);
+        CHANNEL.registerMessage(id++, Packets.LocateList.class, Packets.LocateList::encode, Packets.LocateList::decode, Packets.LocateList::handle);
+        CHANNEL.registerMessage(id++, Packets.Glide.class, Packets.Glide::encode, Packets.Glide::decode, Packets.Glide::handle);
+        CHANNEL.registerMessage(id++, Packets.Threats.class, Packets.Threats::encode, Packets.Threats::decode, Packets.Threats::handle);
+        CHANNEL.registerMessage(id++, Packets.Crash.class, Packets.Crash::encode, Packets.Crash::decode, Packets.Crash::handle);
+        CHANNEL.registerMessage(id++, Packets.Orient.class, Packets.Orient::encode, Packets.Orient::decode, Packets.Orient::handle);
+        CHANNEL.registerMessage(id++, Packets.OrientSync.class, Packets.OrientSync::encode, Packets.OrientSync::decode, Packets.OrientSync::handle);
+    }
+}
